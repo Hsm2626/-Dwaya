@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- Family safety net: send an SMS to a relative when a dose is not confirmed. -->
+  <uses-permission android:name="android.permission.SEND_SMS" />
+  <uses-feature android:name="android.hardware.telephony" android:required="false" />
+</manifest>

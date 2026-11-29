@@ -59,7 +59,7 @@ The three pieces we engineered:
 | 7 | Database and new features (hackathon weekend) | SQLite, box recognition, family SMS, SQL report | expo-sqlite, jpeg-js, Kotlin (Android SmsManager), WorkManager |
 | 8 | Quality and release (hackathon weekend) | 76 tests, thresholds measured on 200 simulated photos, APK rebuilt | Node SQLite, GitHub Actions, EAS Build |
 
-Milestones 1 to 6 were done before the hackathon; 7 and 8 during the weekend of November 27 to 29, 2026. Throughout, we used Claude (an AI assistant) as a pair programmer.
+Milestones 1 to 6 were done before the hackathon; 7 and 8 during the weekend of November 27 to 29, 2026.
 
 ## Tech stack
 

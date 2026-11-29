@@ -1,0 +1,100 @@
+@startchen dwaya_chen
+left to right direction
+' Dwaya conceptual model in Chen notation (same model as the slide).
+' Render with a recent PlantUML version that supports @startchen, e.g. plantuml.com,
+' the VS Code "PlantUML" extension, or: java -jar plantuml.jar dwaya_chen.puml
+' If your PlantUML version rejects -M- below, replace it with -N-.
+' Remove the second line (left to right direction) for a vertical layout.
+
+entity PHARMACY {
+  pharmacy_id <<key>>
+  name
+  phone
+  city
+}
+
+entity PATIENT {
+  patient_id <<key>>
+  full_name
+  language
+}
+
+entity ALLERGY {
+  allergy_id <<key>>
+  name
+}
+
+entity TREATMENT {
+  treatment_id <<key>>
+  start_date
+  duration_days
+  dose_amount
+  food_rule
+  dose_times <<multi>>
+  end_date <<derived>>
+}
+
+entity MEDICINE {
+  medicine_id <<key>>
+  brand_name
+  spoken_name
+}
+
+entity LEAFLET_SUMMARY {
+  summary_id <<key>>
+  warnings <<multi>>
+}
+
+' Weak entity: a dose log only exists for a treatment.
+' Its partial key is (dose_date, dose_time).
+entity DOSE_LOG <<weak>> {
+  dose_date <<key>>
+  dose_time <<key>>
+  status
+}
+
+relationship SUBSCRIBES_AT {
+  start_date
+  end_date
+}
+
+relationship HAS {
+}
+
+relationship FOLLOWS {
+}
+
+relationship USES {
+}
+
+relationship DESCRIBED_BY {
+}
+
+relationship RECORDS <<identifying>> {
+}
+
+' Many-to-many: a patient can subscribe at several pharmacies over time.
+SUBSCRIBES_AT -N- PHARMACY
+SUBSCRIBES_AT -M- PATIENT
+
+' Many-to-many: a patient has many allergies, an allergy concerns many patients.
+HAS -M- PATIENT
+HAS -N- ALLERGY
+
+' One patient follows many treatments.
+FOLLOWS -1- PATIENT
+FOLLOWS -N- TREATMENT
+
+' Many treatments use the same medicine.
+USES -N- TREATMENT
+USES -1- MEDICINE
+
+' One medicine can have several leaflet summaries (one per language).
+DESCRIBED_BY -1- MEDICINE
+DESCRIBED_BY -N- LEAFLET_SUMMARY
+
+' Identifying relationship; DOSE_LOG has total participation (double line).
+RECORDS -1- TREATMENT
+RECORDS =N= DOSE_LOG
+
+@endchen

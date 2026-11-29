@@ -1,0 +1,119 @@
+@startuml dwaya_crowsfoot
+' Dwaya relational model in Crow's Foot (Information Engineering) notation.
+' Same 11 tables as the slide. * = mandatory (NOT NULL), <<PK>> / <<FK>> = keys.
+' Render with PlantUML, e.g. plantuml.com, the VS Code "PlantUML" extension,
+' or: java -jar plantuml.jar dwaya_crowsfoot.puml
+
+hide circle
+skinparam linetype ortho
+
+entity PHARMACY {
+  * pharmacy_id : INT <<PK>>
+  --
+  * name : VARCHAR(120)
+  * phone : VARCHAR(20)
+  city : VARCHAR(60)
+  opens_at : TIME
+  closes_at : TIME
+}
+
+entity SUBSCRIPTION {
+  * subscription_id : INT <<PK>>
+  --
+  * patient_id : INT <<FK>>
+  * pharmacy_id : INT <<FK>>
+  * start_date : DATE
+  * end_date : DATE
+  * monthly_fee_mad : DECIMAL(6,2)
+  * status : VARCHAR(10)
+}
+
+entity PATIENT {
+  * patient_id : INT <<PK>>
+  --
+  * full_name : VARCHAR(120)
+  phone : VARCHAR(20)
+  * language : CHAR(2)
+  * created_at : TIMESTAMPTZ
+}
+
+entity PATIENT_ALLERGY {
+  * patient_id : INT <<PK, FK>>
+  * allergy_id : INT <<PK, FK>>
+}
+
+entity ALLERGY {
+  * allergy_id : INT <<PK>>
+  --
+  * name : VARCHAR(60)
+  family : VARCHAR(60)
+}
+
+entity TREATMENT {
+  * treatment_id : INT <<PK>>
+  --
+  * patient_id : INT <<FK>>
+  * medicine_id : INT <<FK>>
+  * dose_amount : DECIMAL(4,2)
+  * unit : VARCHAR(12)
+  * food_rule : VARCHAR(8)
+  * start_date : DATE
+  duration_days : INT
+  photo_uri : TEXT
+  voice_uri : TEXT
+}
+
+entity DOSE_TIME {
+  * treatment_id : INT <<PK, FK>>
+  * time : TIME <<PK>>
+}
+
+entity DOSE_LOG {
+  * treatment_id : INT <<PK, FK>>
+  * dose_date : DATE <<PK>>
+  * dose_time : TIME <<PK>>
+  --
+  * status : VARCHAR(7)
+  confirmed_at : TIMESTAMPTZ
+}
+
+entity MEDICINE {
+  * medicine_id : INT <<PK>>
+  --
+  * brand_name : VARCHAR(120)
+  * spoken_name : VARCHAR(120)
+  active_ingredient : VARCHAR(120)
+  form : VARCHAR(30)
+}
+
+entity LEAFLET_SUMMARY {
+  * summary_id : INT <<PK>>
+  --
+  * medicine_id : INT <<FK>>
+  * language : CHAR(2)
+  purpose : TEXT
+  how_to_take : TEXT
+  confidence : VARCHAR(6)
+}
+
+entity SUMMARY_POINT {
+  * summary_id : INT <<PK, FK>>
+  * position : INT <<PK>>
+  --
+  * kind : VARCHAR(12)
+  * text : TEXT
+}
+
+' exactly one (||)  ->  zero or many (o{)  /  one or many (|{)
+PHARMACY ||--o{ SUBSCRIPTION
+PATIENT ||--o{ SUBSCRIPTION
+PATIENT ||--o{ PATIENT_ALLERGY
+ALLERGY ||--o{ PATIENT_ALLERGY
+PATIENT ||--o{ TREATMENT
+MEDICINE ||--o{ TREATMENT
+TREATMENT ||--|{ DOSE_TIME
+TREATMENT ||--o{ DOSE_LOG
+MEDICINE ||--o{ LEAFLET_SUMMARY
+LEAFLET_SUMMARY ||--o{ SUMMARY_POINT
+
+@enduml
