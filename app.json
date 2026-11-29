@@ -1,0 +1,88 @@
+{
+  "expo": {
+    "name": "Dwaya",
+    "slug": "dwaya",
+    "scheme": "dwaya",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F7F5F0",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "ma.dwaya.patient",
+      "buildNumber": "1",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "ma.dwaya.patient",
+      "adaptiveIcon": {
+        "backgroundColor": "#0F766E",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.USE_EXACT_ALARM",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.VIBRATE",
+        "android.permission.WAKE_LOCK",
+        "android.permission.SEND_SMS"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "backgroundColor": "#F7F5F0"
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#0F766E",
+          "sounds": [
+            "./assets/sounds/ring.wav"
+          ]
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Dwaya uses the microphone so a relative or the pharmacist can record the medicine reminder in their own voice."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Dwaya uses the camera to photograph the medicine box and its leaflet.",
+          "photosPermission": "Dwaya lets you choose a photo of the medicine box or leaflet."
+        }
+      ],
+      "expo-font",
+      "expo-secure-store",
+      "expo-background-task",
+      "expo-sqlite",
+      "expo-asset",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": false,
+            "extraProguardRules": "# WorkManager (used by expo-background-task) builds its Room database by reflection.\n-keep class * extends androidx.room.RoomDatabase { <init>(); }\n-keep class androidx.work.impl.** { *; }\n-keep class androidx.startup.** { *; }\n"
+          }
+        }
+      ]
+    ]
+  }
+}
